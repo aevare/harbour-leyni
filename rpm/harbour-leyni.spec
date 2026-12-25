@@ -1,7 +1,7 @@
 Name:       harbour-leyni
 
 Summary:    Native, open-source Bitwarden client for Sailfish OS
-Version:    0.4.4
+Version:    0.4.5
 Release:    1
 # GPL-3.0-or-later; tag uses Fedora-style form required by the Sailfish rpmlint allowlist
 License:    GPLv3+

@@ -1,5 +1,8 @@
 # Add newest entries at the top.
 
+* Fri Dec 25 2026 Ævar Eggertsson <aevar@eggerts.xyz> 0.4.5
+- Fix sign-in failing against Vaultwarden 1.38.0 and newer
+
 * Sun Nov 22 2026 Ævar Eggertsson <aevar@eggerts.xyz> 0.4.4
 - One-shot results (copied, saved, synced, settings changes) now show as
   toasts with success/warning/error styling instead of the plain top banner
