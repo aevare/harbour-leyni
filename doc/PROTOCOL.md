@@ -53,6 +53,12 @@ Form-encoded POST to `/identity/connect/token` with `grant_type=password`,
 a client id (e.g. `cli` or `mobile`), and device identification fields
 (`deviceType`, `deviceIdentifier` — a stable UUID, `deviceName`).
 
+The request must carry a `Bitwarden-Client-Version` header (semver); without it
+the server answers `version_header_missing` (Vaultwarden >= 1.38). Accounts on V2
+encryption need >= 2026.10.1. Leyni doesn't support V2, so it sends a lower
+version and the server refuses those logins. The header is sent on token requests
+only: on `/api/sync`, >= 2024.12.0 also makes Vaultwarden return SSH-key items (type 5).
+
 - Success → `access_token` (JWT, short-lived), `refresh_token`, `Key`
   (protected symmetric key), `PrivateKey`.
 - 2FA required → error response listing available providers; retry with

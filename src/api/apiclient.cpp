@@ -15,6 +15,13 @@ namespace {
 // hung server leaves the app spinning forever.
 const int kRequestTimeoutMs = 30000;
 
+// Servers reject token logins without this header (Vaultwarden >= 1.38).
+// It states the Bitwarden client level we are compatible with, not Leyni's
+// own version. Keep it below 2026.10.1 until V2 account encryption is
+// implemented: from there on servers let V2 accounts, which we can't decrypt,
+// log in.
+const char kBitwardenClientVersion[] = "2026.10.0";
+
 int httpStatusOf(QNetworkReply *reply)
 {
     return reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
@@ -65,6 +72,10 @@ QNetworkReply *ApiClient::post(const QString &url, const QByteArray &body,
     request.setRawHeader("Accept", "application/json");
     if (!authEmail.isEmpty()) {
         request.setRawHeader("Auth-Email", authEmail);
+    }
+    if (url == m_config.tokenUrl()) {
+        request.setRawHeader("Bitwarden-Client-Version",
+                             kBitwardenClientVersion);
     }
     QNetworkReply *reply = m_network->post(request, body);
     armTimeout(reply);
